@@ -12,7 +12,6 @@
   "os": ["win32", "linux", "darwin"],
   "cpu": ["x64", "arm64"],
   "publishConfig": {
-    "access": "restricted",
-    "registry": "__NEXUS_NPM_REGISTRY_URL__"
+    "access": "restricted"
   }
 }
