@@ -6,9 +6,23 @@
 `@diligentp/ui` 사용 규약을 프로젝트의 oxlint 설정(`.oxlintrc.json`)으로 강제하는 CLI.
 다른 UI 라이브러리(antd, @mui/*, @radix-ui/*, styled-components) import를 `no-restricted-imports`로 차단한다.
 
-```sh
-go install github.com/DiligentP/Boilerplates/cmd/boil@latest
+저장소가 private이라 설치에는 `gh auth login`이 필요하다.
 
+```sh
+# Windows (PowerShell)
+gh api repos/DiligentP/Boilerplates/contents/scripts/install.ps1 -H "Accept: application/vnd.github.raw" | iex
+
+# macOS / Linux
+gh api repos/DiligentP/Boilerplates/contents/scripts/install.sh -H "Accept: application/vnd.github.raw" | sh
+
+# Go가 있다면
+go env -w GOPRIVATE=github.com/DiligentP/*
+go install github.com/DiligentP/Boilerplates/cmd/boil@latest
+```
+
+설치 위치는 `BOIL_INSTALL_DIR`로 바꿀 수 있다. 릴리스는 `v*` 태그를 push하면 GitHub Actions가 빌드해서 올린다.
+
+```sh
 boil guard init            # 대화형(huh?)으로 규칙 병합
 boil guard init -y         # 대화형 없이 기본값 적용 (CI / AI 에이전트용)
 boil guard check           # 규약 적용 여부 검사, 미적용 시 exit 1 (CI용)
