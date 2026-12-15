@@ -1,4 +1,4 @@
-name: release
+name: Release (릴리스)
 
 on:
   push:
@@ -9,13 +9,14 @@ permissions:
 
 jobs:
   release:
+    name: Release (릴리스)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - name: Build
+      - name: Build binaries (바이너리 빌드)
         run: |
           mkdir dist
           for target in windows/amd64 windows/arm64 linux/amd64 linux/arm64 darwin/amd64 darwin/arm64; do
@@ -23,11 +24,11 @@ jobs:
             ext=""; [ "$os" = "windows" ] && ext=".exe"
             GOOS=$os GOARCH=$arch CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o "dist/boil_${os}_${arch}${ext}" ./cmd/boil
           done
-      - name: Publish release
+      - name: Create GitHub release (GitHub 릴리스 생성)
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes
-      - name: Build npm package
+      - name: Assemble npm package (npm 패키지 조립)
         run: |
           version="${GITHUB_REF_NAME#v}"
           mkdir -p npm/boil/dist
@@ -44,7 +45,7 @@ jobs:
         with:
           node-version: "22"
           registry-url: ${{ vars.NEXUS_NPM_REGISTRY }}
-      - name: Publish npm package
+      - name: Publish npm package (npm 패키지 publish)
         if: ${{ vars.NEXUS_NPM_REGISTRY != '' }}
         working-directory: npm/boil
         env:
