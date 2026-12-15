@@ -10,7 +10,7 @@
 
 ```sh
 # Windows (PowerShell)
-gh api repos/DiligentP/Boilerplates/contents/scripts/install.ps1 -H "Accept: application/vnd.github.raw" | iex
+gh api repos/DiligentP/Boilerplates/contents/scripts/install.ps1 -H "Accept: application/vnd.github.raw" | Out-String | iex
 
 # macOS / Linux
 gh api repos/DiligentP/Boilerplates/contents/scripts/install.sh -H "Accept: application/vnd.github.raw" | sh

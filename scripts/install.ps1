@@ -1,5 +1,5 @@
 # Installs the latest boil release (private repo: requires `gh auth login`).
-# Usage: gh api repos/DiligentP/Boilerplates/contents/scripts/install.ps1 -H "Accept: application/vnd.github.raw" | iex
+# Usage: gh api repos/DiligentP/Boilerplates/contents/scripts/install.ps1 -H "Accept: application/vnd.github.raw" | Out-String | iex
 $ErrorActionPreference = 'Stop'
 
 $repo = 'DiligentP/Boilerplates'
