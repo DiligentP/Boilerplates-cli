@@ -10,8 +10,10 @@ import (
 	"strings"
 )
 
+// PackageJSONFile is the manifest file name inspected for blocked packages.
 const PackageJSONFile = "package.json"
 
+// DepHit is a blocked package found in package.json.
 type DepHit struct {
 	Name    string
 	Version string

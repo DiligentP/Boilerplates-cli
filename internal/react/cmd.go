@@ -1,3 +1,4 @@
+// Package react implements `boil react`: React project setup plus the lint convention.
 package react
 
 import (
@@ -39,7 +40,7 @@ func Command() *cobra.Command {
 		Example: `  boil react init                     # 이미 리액트 프로젝트면 바로 규약 적용
   boil react init --create            # 리액트 프로젝트가 아니면 vite(npm)로 새로 생성 후 규약 적용
   boil react init --create --pm pnpm -p ./apps/web`,
-		RunE: func(cmd *cobra.Command, args []string) error {
+		RunE: func(cmd *cobra.Command, _ []string) error {
 			return Init(InitOptions{Dir: dir, Blocked: extra, PM: pm, Create: create, Out: cmd.OutOrStdout()})
 		},
 	}

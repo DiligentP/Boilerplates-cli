@@ -11,6 +11,7 @@ import (
 
 var reactDeps = []string{"react", "react-dom"}
 
+// InitOptions configures Init.
 type InitOptions struct {
 	Dir     string
 	Blocked []string
@@ -73,7 +74,7 @@ func Init(o InitOptions) error {
 			return fmt.Errorf("%s 디렉터리가 비어있지 않아 새 프로젝트를 만들 수 없습니다. 비어있는 --path를 지정하세요", o.Dir)
 		}
 
-		fmt.Fprintf(o.Out, "%s create vite 실행: %s\n", pm, o.Dir)
+		_, _ = fmt.Fprintf(o.Out, "%s create vite 실행: %s\n", pm, o.Dir)
 		if err := scaffoldVite(pm, o.Dir, o.Out); err != nil {
 			return fmt.Errorf("vite 스캐폴딩 실패: %w", err)
 		}

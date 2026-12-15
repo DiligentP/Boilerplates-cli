@@ -1,11 +1,11 @@
 package lint
 
 import (
-	"fmt"
 	"io"
 	"strings"
 )
 
+// InitOptions configures Init.
 type InitOptions struct {
 	Dir     string
 	Blocked []string
@@ -36,20 +36,20 @@ func Init(o InitOptions) error {
 		return err
 	}
 	if !res.Changed {
-		fmt.Fprintf(o.Out, "이미 적용되어 있습니다: %s\n", ConfigPath(o.Dir))
+		sayf(o.Out, "이미 적용되어 있습니다: %s\n", ConfigPath(o.Dir))
 		return nil
 	}
 	if res.Created {
-		fmt.Fprintf(o.Out, "생성: %s\n", ConfigPath(o.Dir))
+		sayf(o.Out, "생성: %s\n", ConfigPath(o.Dir))
 	} else {
-		fmt.Fprintf(o.Out, "수정: %s\n", ConfigPath(o.Dir))
+		sayf(o.Out, "수정: %s\n", ConfigPath(o.Dir))
 	}
 	if res.SeverityRaised {
-		fmt.Fprintln(o.Out, "  - 규칙 심각도를 error로 올렸습니다.")
+		say(o.Out, "  - 규칙 심각도를 error로 올렸습니다.")
 	}
 	for _, a := range res.Added {
-		fmt.Fprintf(o.Out, "  + %s\n", a)
+		sayf(o.Out, "  + %s\n", a)
 	}
-	fmt.Fprintln(o.Out, "참고: .oxlintrc.json 안의 주석은 저장 시 제거됩니다.")
+	say(o.Out, "참고: .oxlintrc.json 안의 주석은 저장 시 제거됩니다.")
 	return nil
 }

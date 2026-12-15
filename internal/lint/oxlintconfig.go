@@ -15,6 +15,7 @@ import (
 
 var ruleKey = "rules." + RuleName
 
+// ConfigPath returns the .oxlintrc.json path under dir.
 func ConfigPath(dir string) string {
 	return filepath.Join(dir, ConfigFile)
 }
@@ -144,6 +145,7 @@ func addMissing(opts map[string]any, missing []string) {
 	opts["patterns"] = append(patterns, map[string]any{"group": group, "message": Message})
 }
 
+// MergeResult reports what Merge changed.
 type MergeResult struct {
 	Added          []string
 	SeverityRaised bool
@@ -188,6 +190,7 @@ func Merge(dir string, blocked []string) (MergeResult, error) {
 	return res, writeConfig(dir, raw)
 }
 
+// CheckResult describes how well the config enforces the convention.
 type CheckResult struct {
 	ConfigFound bool
 	RulePresent bool
@@ -195,10 +198,12 @@ type CheckResult struct {
 	Missing     []string
 }
 
+// OK reports whether the config fully enforces the convention.
 func (c CheckResult) OK() bool {
 	return c.ConfigFound && c.RulePresent && c.Severity == "error" && len(c.Missing) == 0
 }
 
+// Check inspects the config under dir without modifying it.
 func Check(dir string, blocked []string) (CheckResult, error) {
 	var res CheckResult
 	raw, exists, err := readConfig(dir)

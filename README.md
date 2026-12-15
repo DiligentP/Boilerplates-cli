@@ -61,6 +61,21 @@ boil react init --create --pm pnpm # 생성에 쓸 패키지 매니저 지정 (n
 `package.json`에 `react` 또는 `react-dom`이 없으면 리액트 프로젝트가 아닌 것으로 본다. 이 경우 `--create` 없이 실행하면
 에러로 즉시 종료하고(프로젝트를 함부로 만들지 않음), `--create`를 줬는데 대상 디렉터리가 비어있지 않아도 에러로 종료한다.
 
+### boil go
+
+Go 프로젝트의 gofmt / go vet / golangci-lint 규약을 강제한다. golangci-lint v2 형식(`.golangci.yml`, `version: "2"`)만 지원한다.
+
+```sh
+boil go init     # .golangci.yml에 errcheck/staticcheck/revive 병합 (없으면 생성)
+boil go check    # gofmt -l, go vet, golangci-lint를 실제 실행, 실패 시 exit 1 (CI용)
+boil go doctor   # go/golangci-lint 설치·버전, 설정 파일 진단 (항상 exit 0)
+```
+
+세 명령 모두 대상 디렉터리에 `go.mod`가 없으면 에러로 종료한다. `check`는 `.golangci.yml`이 없거나 `go`/`gofmt`/`golangci-lint`가
+PATH에 없으면 도구를 실행하지 않고 바로 FAIL하며, 실패 종류별로 해결 방법(`boil go init`, `gofmt -w`, 코드 직접 수정)을 안내한다.
+`init`은 기존 설정/주석/사용자가 켠 린터를 보존하고 빠진 린터만 추가한다(`--enable <linter>`로 추가 린터 지정). v1 형식이나
+한 줄(flow) 형식 설정은 망가뜨리지 않도록 에러로 종료한다.
+
 ### 공통 플래그
 
 `-p, --path <dir>` 대상 프로젝트(기본 `.`), `--block <pkg>` 추가 차단 패키지(반복 가능).

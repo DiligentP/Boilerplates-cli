@@ -1,3 +1,4 @@
+// Command boil is a non-interactive CLI that enforces project conventions.
 package main
 
 import (
@@ -5,6 +6,7 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/DiligentP/Boilerplates/internal/golang"
 	"github.com/DiligentP/Boilerplates/internal/lint"
 	"github.com/DiligentP/Boilerplates/internal/react"
 )
@@ -23,12 +25,13 @@ func main() {
 
 도메인:
   lint   @diligentp/ui 사용 규약을 oxlint 설정으로 강제
-  react  리액트 프로젝트 준비 + lint 규약 적용`,
+  react  리액트 프로젝트 준비 + lint 규약 적용
+  go     Go 프로젝트 gofmt/go vet/golangci-lint 규약 강제`,
 		SilenceUsage:  true,
 		SilenceErrors: false,
 	}
 
-	root.AddCommand(lint.Command(), react.Command())
+	root.AddCommand(lint.Command(), react.Command(), golang.Command())
 
 	if err := root.Execute(); err != nil {
 		os.Exit(1)
