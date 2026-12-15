@@ -9,6 +9,7 @@ import (
 	"github.com/DiligentP/Boilerplates/internal/golang"
 	"github.com/DiligentP/Boilerplates/internal/lint"
 	"github.com/DiligentP/Boilerplates/internal/react"
+	"github.com/DiligentP/Boilerplates/internal/version"
 )
 
 func main() {
@@ -26,12 +27,16 @@ func main() {
 도메인:
   lint   @diligentp/ui 사용 규약을 oxlint 설정으로 강제
   react  리액트 프로젝트 준비 + lint 규약 적용
-  go     Go 프로젝트 gofmt/go vet/golangci-lint 규약 강제`,
+  go     Go 프로젝트 gofmt/go vet/golangci-lint 규약 강제
+
+그 외:
+  version  boil 버전 출력, --check로 최신 버전 확인`,
+		Version:       version.Current(),
 		SilenceUsage:  true,
 		SilenceErrors: false,
 	}
 
-	root.AddCommand(lint.Command(), react.Command(), golang.Command())
+	root.AddCommand(lint.Command(), react.Command(), golang.Command(), version.Command())
 
 	if err := root.Execute(); err != nil {
 		os.Exit(1)

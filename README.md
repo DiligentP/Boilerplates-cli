@@ -76,6 +76,17 @@ PATH에 없으면 도구를 실행하지 않고 바로 FAIL하며, 실패 종류
 `init`은 기존 설정/주석/사용자가 켠 린터를 보존하고 빠진 린터만 추가한다(`--enable <linter>`로 추가 린터 지정). v1 형식이나
 한 줄(flow) 형식 설정은 망가뜨리지 않도록 에러로 종료한다.
 
+### boil version
+
+```sh
+boil --version           # 현재 버전 (릴리즈 바이너리는 태그, 로컬 빌드는 dev)
+boil version --check     # Nexus npm 레지스트리의 latest 태그와 비교해 새 버전 안내 (항상 exit 0)
+```
+
+다른 명령은 버전을 자동으로 확인하지 않는다(CI/에이전트가 stdout을 파싱하고, 내부망 밖이면 지연될 수 있어서).
+`--check`는 내부망 레지스트리에 닿아야 하며 주소는 `BOIL_REGISTRY` 환경변수로 바꿀 수 있다. 프로젝트에서 `@diligentp/boil`을
+devDependency로 쓴다면 Renovate/Dependabot에 Nexus 레지스트리를 붙이면 새 버전 PR을 자동으로 받을 수 있다.
+
 ### 공통 플래그
 
 `-p, --path <dir>` 대상 프로젝트(기본 `.`), `--block <pkg>` 추가 차단 패키지(반복 가능).
