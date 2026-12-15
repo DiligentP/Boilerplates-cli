@@ -2,7 +2,7 @@ name: Release (릴리즈)
 
 on:
   push:
-    tags: ["v*"]
+    tags: ["v*"] # v로 시작하는 태그에서만 실행
 
 permissions:
   contents: write
