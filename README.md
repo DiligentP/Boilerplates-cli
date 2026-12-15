@@ -20,9 +20,9 @@ go env -w GOPRIVATE=github.com/DiligentP/*
 go install github.com/DiligentP/Boilerplates/cmd/boil@latest
 ```
 
-설치 위치는 `BOIL_INSTALL_DIR`로 바꿀 수 있다. 릴리스는 `v*` 태그를 push하면 GitHub Actions가 빌드해서 올린다.
+설치 위치는 `BOIL_INSTALL_DIR`로 바꿀 수 있다. 릴리즈는 `v*` 태그를 push하면 GitHub Actions가 빌드해서 올린다.
 
-Nexus npm 레지스트리가 설정된 프로젝트라면 npm으로도 설치할 수 있다 (CI에 `NEXUS_NPM_REGISTRY` repository variable과 `NEXUS_NPM_TOKEN` secret이 설정된 이후 릴리스부터 사용 가능).
+Nexus npm 레지스트리가 설정된 프로젝트라면 npm으로도 설치할 수 있다 (CI에 `NEXUS_NPM_REGISTRY` repository variable과 `NEXUS_NPM_TOKEN` secret이 설정된 이후 릴리즈부터 사용 가능).
 
 ```sh
 pnpm add -D @diligentp/boil
