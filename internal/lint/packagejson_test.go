@@ -1,4 +1,4 @@
-package guard
+package lint
 
 import (
 	"os"
@@ -44,5 +44,33 @@ func TestCheckPackageJSONClean(t *testing.T) {
 	hits, _, err := CheckPackageJSON(dir, DefaultBlocked)
 	if err != nil || len(hits) != 0 {
 		t.Fatalf("hits=%v err=%v", hits, err)
+	}
+}
+
+func TestHasAnyDependency(t *testing.T) {
+	cases := []struct {
+		name    string
+		content string
+		exists  bool
+		want    bool
+	}{
+		{"in dependencies", `{"dependencies": {"react": "18.0.0"}}`, true, true},
+		{"in devDependencies", `{"devDependencies": {"react-dom": "18.0.0"}}`, true, true},
+		{"absent", `{"dependencies": {"vue": "3.0.0"}}`, true, false},
+		{"no file", "", false, false},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			var dir string
+			if c.exists {
+				dir = writePkg(t, c.content)
+			} else {
+				dir = t.TempDir()
+			}
+			got, err := HasAnyDependency(dir, []string{"react", "react-dom"})
+			if err != nil || got != c.want {
+				t.Fatalf("got=%v err=%v want=%v", got, err, c.want)
+			}
+		})
 	}
 }

@@ -1,4 +1,4 @@
-package guard
+package lint
 
 const (
 	ConfigFile = ".oxlintrc.json"

@@ -5,42 +5,49 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/DiligentP/Boilerplates/internal/guard"
+	"github.com/DiligentP/Boilerplates/internal/lint"
+	"github.com/DiligentP/Boilerplates/internal/react"
 )
 
 func main() {
-	var dir string
-	var extra []string
-	var yes bool
-
 	root := &cobra.Command{
 		Use:           "boil",
-		Short:         "Boilerplate 도구 모음",
+		Short:         "Boilerplate 도구 모음 (boil <domain> <action>)",
 		SilenceUsage:  true,
 		SilenceErrors: false,
 	}
 
-	guardCmd := &cobra.Command{
-		Use:   "guard",
+	root.AddCommand(newLintCmd(), newReactCmd())
+
+	if err := root.Execute(); err != nil {
+		os.Exit(1)
+	}
+}
+
+func newLintCmd() *cobra.Command {
+	var dir string
+	var extra []string
+
+	lintCmd := &cobra.Command{
+		Use:   "lint",
 		Short: "@diligentp/ui 사용 규약을 oxlint 설정으로 강제",
 	}
-	guardCmd.PersistentFlags().StringVarP(&dir, "path", "p", ".", "대상 프로젝트 디렉터리")
-	guardCmd.PersistentFlags().StringSliceVar(&extra, "block", nil, "추가로 차단할 패키지 (반복 가능)")
+	lintCmd.PersistentFlags().StringVarP(&dir, "path", "p", ".", "대상 프로젝트 디렉터리")
+	lintCmd.PersistentFlags().StringSliceVar(&extra, "block", nil, "추가로 차단할 패키지 (반복 가능)")
 
 	initCmd := &cobra.Command{
 		Use:   "init",
-		Short: ".oxlintrc.json에 no-restricted-imports 규칙을 병합 (대화형)",
+		Short: ".oxlintrc.json에 no-restricted-imports 규칙을 병합 (비대화형)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return guard.Init(guard.InitOptions{Dir: dir, Blocked: extra, Yes: yes, Out: cmd.OutOrStdout()})
+			return lint.Init(lint.InitOptions{Dir: dir, Blocked: extra, Out: cmd.OutOrStdout()})
 		},
 	}
-	initCmd.Flags().BoolVarP(&yes, "yes", "y", false, "대화형 입력 없이 기본값으로 적용 (CI/AI 에이전트용)")
 
 	checkCmd := &cobra.Command{
 		Use:   "check",
 		Short: "규약 적용 여부 검사 (미적용 시 exit 1)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ok, err := guard.RunCheck(dir, extra, cmd.OutOrStdout())
+			ok, err := lint.RunCheck(dir, extra, cmd.OutOrStdout())
 			if err != nil {
 				return err
 			}
@@ -51,10 +58,33 @@ func main() {
 		},
 	}
 
-	guardCmd.AddCommand(initCmd, checkCmd)
-	root.AddCommand(guardCmd)
+	lintCmd.AddCommand(initCmd, checkCmd)
+	return lintCmd
+}
 
-	if err := root.Execute(); err != nil {
-		os.Exit(1)
+func newReactCmd() *cobra.Command {
+	var dir string
+	var extra []string
+	var pm string
+	var create bool
+
+	reactCmd := &cobra.Command{
+		Use:   "react",
+		Short: "React 프로젝트 준비 + @diligentp/ui 규약 적용",
 	}
+	reactCmd.PersistentFlags().StringVarP(&dir, "path", "p", ".", "대상 프로젝트 디렉터리")
+	reactCmd.PersistentFlags().StringSliceVar(&extra, "block", nil, "추가로 차단할 패키지 (반복 가능)")
+
+	initCmd := &cobra.Command{
+		Use:   "init",
+		Short: "리액트 프로젝트 확인/생성 후 lint init과 동일한 규약 적용 (비대화형)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			return react.Init(react.InitOptions{Dir: dir, Blocked: extra, PM: pm, Create: create, Out: cmd.OutOrStdout()})
+		},
+	}
+	initCmd.Flags().StringVar(&pm, "pm", "npm", "리액트 프로젝트 생성 시 사용할 패키지 매니저 (npm/pnpm/yarn)")
+	initCmd.Flags().BoolVar(&create, "create", false, "리액트 프로젝트가 아니면 vite로 새로 생성 (대상 디렉터리가 비어있어야 함)")
+
+	reactCmd.AddCommand(initCmd)
+	return reactCmd
 }

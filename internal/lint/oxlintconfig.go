@@ -1,4 +1,4 @@
-package guard
+package lint
 
 import (
 	"encoding/json"

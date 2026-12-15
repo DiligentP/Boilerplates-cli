@@ -3,10 +3,14 @@
 
 ## boil
 
-`@diligentp/ui` 사용 규약을 프로젝트의 oxlint 설정(`.oxlintrc.json`)으로 강제하는 CLI.
-다른 UI 라이브러리(antd, @mui/*, @radix-ui/*, styled-components) import를 `no-restricted-imports`로 차단한다.
+AI 에이전트/CI 전용 비대화형 CLI. `boil <domain> <action>` 패턴을 따른다.
 
-저장소가 private이라 설치에는 `gh auth login`이 필요하다.
+```sh
+pnpm add -D @diligentp/boil
+pnpm boil lint check
+```
+
+저장소가 private이라 바이너리로 직접 설치하려면 `gh auth login`이 필요하다.
 
 ```sh
 # Windows (PowerShell)
@@ -20,21 +24,35 @@ go env -w GOPRIVATE=github.com/DiligentP/*
 go install github.com/DiligentP/Boilerplates/cmd/boil@latest
 ```
 
-설치 위치는 `BOIL_INSTALL_DIR`로 바꿀 수 있다. 릴리즈는 `v*` 태그를 push하면 GitHub Actions가 빌드해서 올린다.
+설치 위치는 `BOIL_INSTALL_DIR`로 바꿀 수 있다. 릴리즈는 `v*` 태그를 push하면 GitHub Actions가 빌드해서 올리고(바이너리),
+내부망 self-hosted 러너가 이어서 Nexus npm에도 publish한다.
 
-Nexus npm 레지스트리가 설정된 프로젝트라면 npm으로도 설치할 수 있다 (CI에 `NEXUS_NPM_REGISTRY` repository variable과 `NEXUS_NPM_TOKEN` secret이 설정된 이후 릴리즈부터 사용 가능).
+### boil lint
+
+`@diligentp/ui` 사용 규약을 프로젝트의 oxlint 설정(`.oxlintrc.json`)으로 강제한다.
+다른 UI 라이브러리(antd, @mui/*, @radix-ui/*, styled-components) import를 `no-restricted-imports`로 차단한다.
 
 ```sh
-pnpm add -D @diligentp/boil
-pnpm boil guard check
+boil lint init             # .oxlintrc.json에 규칙 병합 (없으면 생성)
+boil lint check            # 규약 적용 여부 검사, 미적용 시 exit 1 (CI용)
 ```
-
-```sh
-boil guard init            # 대화형(huh?)으로 규칙 병합
-boil guard init -y         # 대화형 없이 기본값 적용 (CI / AI 에이전트용)
-boil guard check           # 규약 적용 여부 검사, 미적용 시 exit 1 (CI용)
-```
-
-공통 플래그: `-p, --path <dir>` 대상 프로젝트(기본 `.`), `--block <pkg>` 추가 차단 패키지(반복 가능).
 
 기존 설정과 사용자가 추가한 제한 항목은 보존하고 누락된 패키지만 추가한다. 단, 저장 시 `.oxlintrc.json` 안의 주석은 제거된다.
+`check`는 `.oxlintrc.json` 규칙뿐 아니라 `package.json`의 dependencies/devDependencies에서도 금지 패키지를 탐지한다.
+
+### boil react
+
+리액트 프로젝트를 준비하고 `lint init`과 동일한 규약을 적용한다.
+
+```sh
+boil react init                    # 이미 리액트 프로젝트면 바로 규약 적용
+boil react init --create           # 리액트 프로젝트가 아니면 vite로 새로 생성(대상 디렉터리가 비어있어야 함) 후 규약 적용
+boil react init --create --pm pnpm # 생성에 쓸 패키지 매니저 지정 (npm/pnpm/yarn, 기본 npm)
+```
+
+`package.json`에 `react` 또는 `react-dom`이 없으면 리액트 프로젝트가 아닌 것으로 본다. 이 경우 `--create` 없이 실행하면
+에러로 즉시 종료하고(프로젝트를 함부로 만들지 않음), `--create`를 줬는데 대상 디렉터리가 비어있지 않아도 에러로 종료한다.
+
+### 공통 플래그
+
+`-p, --path <dir>` 대상 프로젝트(기본 `.`), `--block <pkg>` 추가 차단 패키지(반복 가능).

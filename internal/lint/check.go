@@ -1,4 +1,4 @@
-package guard
+package lint
 
 import (
 	"fmt"
@@ -44,6 +44,6 @@ func RunCheck(dir string, extra []string, out io.Writer) (bool, error) {
 			fmt.Fprintf(out, "    - %s에 금지된 패키지 발견: %s@%s\n", h.Field, h.Name, h.Version)
 		}
 	}
-	fmt.Fprintln(out, "해결: boil guard init")
+	fmt.Fprintln(out, "해결: boil lint init")
 	return false, nil
 }
