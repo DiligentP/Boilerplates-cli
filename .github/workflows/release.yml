@@ -12,8 +12,8 @@ jobs:
     name: Release (릴리즈)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - name: Build binaries (바이너리 빌드)
@@ -35,14 +35,14 @@ jobs:
     # Nexus(nexus.diligentp.com)는 내부망에서만 접근 가능해서, 이 잡만 내부망 self-hosted 러너에서 돈다.
     runs-on: [self-hosted, nexus-internal]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Download release binaries (릴리즈 바이너리 다운로드)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p npm/boil/dist
           gh release download "$GITHUB_REF_NAME" --dir npm/boil/dist --clobber
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           registry-url: https://nexus.diligentp.com/repository/npm-hosted/
