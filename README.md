@@ -5,6 +5,14 @@
 
 AI 에이전트/CI 전용 비대화형 CLI. `boil <domain> <action>` 패턴을 따른다.
 
+`@diligentp/boil`은 Nexus npm 레지스트리(`npm-hosted`에 publish, `npm-public`으로 조회)에만 있고 공개 npm
+레지스트리에는 없다. 설치 전에 프로젝트의 `.npmrc`(없으면 새로 만든다)에 스코프 설정이 있어야 한다.
+
+```ini
+# .npmrc
+@diligentp:registry=https://nexus.diligentp.com/repository/npm-public/
+```
+
 ```sh
 pnpm add -D @diligentp/boil
 pnpm boil lint check
