@@ -6,37 +6,26 @@
 AI 에이전트/CI 전용 비대화형 CLI. `boil <domain> <action>` 패턴을 따른다.
 
 `@diligentp/boil`은 Nexus npm 레지스트리(`npm-hosted`에 publish, `npm-public`으로 조회)에만 있고 공개 npm
-레지스트리에는 없다. 설치 전에 프로젝트의 `.npmrc`(없으면 새로 만든다)에 스코프 설정이 있어야 한다.
+레지스트리에는 없다. 글로벌로 설치하므로 사용자 홈의 `~/.npmrc`(Windows는 `%USERPROFILE%\.npmrc`)에 스코프 설정과 토큰이 있어야 한다.
 
 ```ini
-# .npmrc
+# ~/.npmrc
 @diligentp:registry=https://nexus.diligentp.com/repository/npm-public/
 ```
 
-```sh
-pnpm add -D @diligentp/boil@latest
-pnpm boil lint check
-```
-
-`pnpm add -D`로 설치하면 `node_modules/.bin`에만 들어가서 `pnpm boil`로 실행한다(맨 `boil`은 PATH에 없어서 동작하지 않는다).
-어디서든 맨 `boil`로 쓰려면 글로벌로 설치한다(`pnpm add -g @diligentp/boil@latest` 또는 아래 설치 스크립트). 이 경우 프로젝트별 버전 고정은 되지 않는다.
-
-저장소가 private이라 바이너리로 직접 설치하려면 `gh auth login`이 필요하다.
+글로벌 설치를 권장한다. 설치하면 어디서든 맨 `boil`로 실행된다.
 
 ```sh
-# Windows (PowerShell)
-gh api repos/DiligentP/Boilerplates/contents/scripts/install.ps1 -H "Accept: application/vnd.github.raw" | Out-String | iex
-
-# macOS / Linux
-gh api repos/DiligentP/Boilerplates/contents/scripts/install.sh -H "Accept: application/vnd.github.raw" | sh
-
-# Go가 있다면
-go env -w GOPRIVATE=github.com/DiligentP/*
-go install github.com/DiligentP/Boilerplates/cmd/boil@latest
+pnpm add -g @diligentp/boil@latest   # 또는: npm i -g @diligentp/boil@latest
+boil lint check
 ```
 
-설치 위치는 `BOIL_INSTALL_DIR`로 바꿀 수 있다. 릴리즈는 `v*` 태그를 push하면 GitHub Actions가 빌드해서 올리고(바이너리),
-내부망 self-hosted 러너가 이어서 Nexus npm에도 publish한다.
+프로젝트별 버전 고정은 지원하지 않으며(`-D`로 설치하면 `node_modules/.bin`에만 들어가 `pnpm boil`로 실행해야 한다),
+업데이트는 같은 명령을 다시 실행한다.
+`boil version --check`로 최신 버전 여부를 확인할 수 있다.
+
+설치는 npm/pnpm만 지원한다(Node.js 필수). 릴리즈는 `v*` 태그를 push하면 GitHub Actions가 바이너리를 빌드해 GitHub 릴리즈에 올리고,
+내부망 self-hosted 러너가 이어서 그 바이너리를 담은 패키지를 Nexus npm에 publish한다.
 
 ### boil lint
 
