@@ -14,9 +14,12 @@ AI 에이전트/CI 전용 비대화형 CLI. `boil <domain> <action>` 패턴을 �
 ```
 
 ```sh
-pnpm add -D @diligentp/boil
+pnpm add -D @diligentp/boil@latest
 pnpm boil lint check
 ```
+
+`pnpm add -D`로 설치하면 `node_modules/.bin`에만 들어가서 `pnpm boil`로 실행한다(맨 `boil`은 PATH에 없어서 동작하지 않는다).
+어디서든 맨 `boil`로 쓰려면 글로벌로 설치한다(`pnpm add -g @diligentp/boil@latest` 또는 아래 설치 스크립트). 이 경우 프로젝트별 버전 고정은 되지 않는다.
 
 저장소가 private이라 바이너리로 직접 설치하려면 `gh auth login`이 필요하다.
 
