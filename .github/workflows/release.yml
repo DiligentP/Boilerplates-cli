@@ -28,11 +28,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes
-      - name: Assemble npm package (npm 패키지 조립)
+
+  publish-npm:
+    name: Publish npm package (npm 패키지 publish)
+    needs: release
+    # Nexus(nexus.diligentp.com)는 내부망에서만 접근 가능해서, 이 잡만 내부망 self-hosted 러너에서 돈다.
+    runs-on: [self-hosted, nexus-internal]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download release binaries (릴리즈 바이너리 다운로드)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p npm/boil/dist
+          gh release download "$GITHUB_REF_NAME" --dir npm/boil/dist --clobber
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: https://nexus.diligentp.com/repository/npm-hosted/
+      - name: Set package version (패키지 버전 설정)
         run: |
           version="${GITHUB_REF_NAME#v}"
-          mkdir -p npm/boil/dist
-          cp dist/* npm/boil/dist/
           node -e "
             const fs = require('fs');
             const p = 'npm/boil/package.json';
@@ -40,13 +56,7 @@ jobs:
             pkg.version = '$version';
             fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
           "
-      - uses: actions/setup-node@v4
-        if: ${{ vars.NEXUS_NPM_REGISTRY != '' }}
-        with:
-          node-version: "22"
-          registry-url: ${{ vars.NEXUS_NPM_REGISTRY }}
       - name: Publish npm package (npm 패키지 publish)
-        if: ${{ vars.NEXUS_NPM_REGISTRY != '' }}
         working-directory: npm/boil
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NEXUS_NPM_TOKEN }}
