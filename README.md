@@ -24,8 +24,7 @@ boil lint check
 업데이트는 같은 명령을 다시 실행한다.
 `boil version --check`로 최신 버전 여부를 확인할 수 있다.
 
-설치는 npm/pnpm만 지원한다(Node.js 필수). 릴리즈는 `v*` 태그를 push하면 GitHub Actions가 바이너리를 빌드해 GitHub 릴리즈에 올리고,
-내부망 self-hosted 러너가 이어서 그 바이너리를 담은 패키지를 Nexus npm에 publish한다.
+설치는 npm/pnpm만 지원한다(Node.js 필수).
 
 ### boil lint
 
