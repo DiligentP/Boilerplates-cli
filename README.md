@@ -1,5 +1,7 @@
 # Boilerplates-cli
-자주 사용되는 코드 조각 모음
+AI 에이전트/CI용 비대화형 개발 규약 CLI. 프로젝트에 규약을 적용(`init`)하고 검사(`check`)한다.
+
+`templates/`는 `boil`이 향후 활용할 템플릿 모음이다. 연결 작업은 [#2](https://github.com/DiligentP/Boilerplates-cli/issues/2)에서 진행한다.
 
 ## boil
 
@@ -26,6 +28,8 @@ irm https://github.com/DiligentP/Boilerplates-cli/releases/latest/download/insta
 `@diligentp/ui` 사용 규약을 프로젝트의 oxlint 설정(`.oxlintrc.json`)으로 강제한다.
 다른 UI 라이브러리(antd, @mui/*, @radix-ui/*, styled-components) import를 `no-restricted-imports`로 차단한다.
 
+현재는 `@diligentp/ui` 규약만 지원한다. 범용화는 [#1](https://github.com/DiligentP/Boilerplates-cli/issues/1)에서 진행한다.
+
 ```sh
 boil lint init             # .oxlintrc.json에 규칙 병합 (없으면 생성)
 boil lint check            # 규약 적용 여부 검사, 미적용 시 exit 1 (CI용)
@@ -37,6 +41,7 @@ boil lint check            # 규약 적용 여부 검사, 미적용 시 exit 1 (
 ### boil react
 
 리액트 프로젝트를 준비하고 `lint init`과 동일한 규약을 적용한다.
+현재는 `@diligentp/ui` 규약만 지원한다. 범용화는 [#1](https://github.com/DiligentP/Boilerplates-cli/issues/1)에서 진행한다.
 
 ```sh
 boil react init                    # 이미 리액트 프로젝트면 바로 규약 적용
