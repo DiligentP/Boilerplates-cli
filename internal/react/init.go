@@ -6,7 +6,7 @@ import (
 	"os"
 	"os/exec"
 
-	"github.com/DiligentP/Boilerplates/internal/lint"
+	"github.com/DiligentP/Boilerplates-cli/internal/lint"
 )
 
 var reactDeps = []string{"react", "react-dom"}

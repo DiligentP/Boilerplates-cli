@@ -22,7 +22,7 @@ jobs:
           for target in windows/amd64 windows/arm64 linux/amd64 linux/arm64 darwin/amd64 darwin/arm64; do
             os="${target%/*}"; arch="${target#*/}"
             ext=""; [ "$os" = "windows" ] && ext=".exe"
-            GOOS=$os GOARCH=$arch CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X github.com/DiligentP/Boilerplates/internal/version.Version=${GITHUB_REF_NAME}" -o "dist/boil_${os}_${arch}${ext}" ./cmd/boil
+            GOOS=$os GOARCH=$arch CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X github.com/DiligentP/Boilerplates-cli/internal/version.Version=${GITHUB_REF_NAME}" -o "dist/boil_${os}_${arch}${ext}" ./cli/boil
           done
           cp scripts/install.sh scripts/install.ps1 dist/
       - name: Create GitHub release (GitHub 릴리즈 생성)

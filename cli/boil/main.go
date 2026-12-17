@@ -6,10 +6,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/DiligentP/Boilerplates/internal/golang"
-	"github.com/DiligentP/Boilerplates/internal/lint"
-	"github.com/DiligentP/Boilerplates/internal/react"
-	"github.com/DiligentP/Boilerplates/internal/version"
+	"github.com/DiligentP/Boilerplates-cli/internal/golang"
+	"github.com/DiligentP/Boilerplates-cli/internal/lint"
+	"github.com/DiligentP/Boilerplates-cli/internal/react"
+	"github.com/DiligentP/Boilerplates-cli/internal/version"
 )
 
 func main() {

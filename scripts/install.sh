@@ -1,11 +1,11 @@
 #!/bin/sh
 # Installs the latest boil release from GitHub Releases.
-# Usage: curl -fsSL https://github.com/DiligentP/Boilerplates/releases/latest/download/install.sh | sh
+# Usage: curl -fsSL https://github.com/DiligentP/Boilerplates-cli/releases/latest/download/install.sh | sh
 # Env:   BOIL_VERSION      release tag to install (default: latest), e.g. v0.3.2
 #        BOIL_INSTALL_DIR  install directory (default: ~/.local/bin)
 set -eu
 
-repo="DiligentP/Boilerplates"
+repo="DiligentP/Boilerplates-cli"
 dir="${BOIL_INSTALL_DIR:-$HOME/.local/bin}"
 
 case "$(uname -s)" in

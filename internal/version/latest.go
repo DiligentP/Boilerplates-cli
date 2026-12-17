@@ -9,7 +9,7 @@ import (
 
 const (
 	// DefaultReleaseURL is the GitHub API endpoint for the latest boil release.
-	DefaultReleaseURL = "https://api.github.com/repos/DiligentP/Boilerplates/releases/latest"
+	DefaultReleaseURL = "https://api.github.com/repos/DiligentP/Boilerplates-cli/releases/latest"
 	// ReleaseURLEnv overrides DefaultReleaseURL.
 	ReleaseURLEnv = "BOIL_RELEASE_URL"
 )

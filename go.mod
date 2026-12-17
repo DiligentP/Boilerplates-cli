@@ -1,4 +1,4 @@
-module github.com/DiligentP/Boilerplates
+module github.com/DiligentP/Boilerplates-cli
 
 go 1.27.4
 

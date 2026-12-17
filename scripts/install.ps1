@@ -1,10 +1,10 @@
 # Installs the latest boil release from GitHub Releases.
-# Usage: irm https://github.com/DiligentP/Boilerplates/releases/latest/download/install.ps1 | iex
+# Usage: irm https://github.com/DiligentP/Boilerplates-cli/releases/latest/download/install.ps1 | iex
 # Env:   BOIL_VERSION      release tag to install (default: latest), e.g. v0.3.2
 #        BOIL_INSTALL_DIR  install directory (default: %LOCALAPPDATA%\boil\bin)
 $ErrorActionPreference = 'Stop'
 
-$repo = 'DiligentP/Boilerplates'
+$repo = 'DiligentP/Boilerplates-cli'
 $dir = if ($env:BOIL_INSTALL_DIR) { $env:BOIL_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA 'boil\bin' }
 
 $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'amd64' }

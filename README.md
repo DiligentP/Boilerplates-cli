@@ -1,4 +1,4 @@
-# Boilerplates
+# Boilerplates-cli
 자주 사용되는 코드 조각 모음
 
 ## boil
@@ -7,14 +7,14 @@ AI 에이전트/CI 전용 비대화형 CLI. `boil <domain> <action>` 패턴을 �
 
 ### 설치
 
-[GitHub 릴리즈](https://github.com/DiligentP/Boilerplates/releases)의 바이너리를 설치 스크립트로 받는다. 설치하면 어디서든 맨 `boil`로 실행된다.
+[GitHub 릴리즈](https://github.com/DiligentP/Boilerplates-cli/releases)의 바이너리를 설치 스크립트로 받는다. 설치하면 어디서든 맨 `boil`로 실행된다.
 
 ```sh
 # macOS / Linux (Windows는 Git Bash)
-curl -fsSL https://github.com/DiligentP/Boilerplates/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/DiligentP/Boilerplates-cli/releases/latest/download/install.sh | sh
 
 # Windows (PowerShell)
-irm https://github.com/DiligentP/Boilerplates/releases/latest/download/install.ps1 | iex
+irm https://github.com/DiligentP/Boilerplates-cli/releases/latest/download/install.ps1 | iex
 ```
 
 기본 설치 위치는 `~/.local/bin`(Windows는 `%LOCALAPPDATA%\boil\bin`)이며, `BOIL_INSTALL_DIR`로 바꿀 수 있다.
