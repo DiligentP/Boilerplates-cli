@@ -5,26 +5,21 @@
 
 AI 에이전트/CI 전용 비대화형 CLI. `boil <domain> <action>` 패턴을 따른다.
 
-`@diligentp/boil`은 Nexus npm 레지스트리(`npm-hosted`에 publish, `npm-public`으로 조회)에만 있고 공개 npm
-레지스트리에는 없다. 글로벌로 설치하므로 사용자 홈의 `~/.npmrc`(Windows는 `%USERPROFILE%\.npmrc`)에 스코프 설정과 토큰이 있어야 한다.
+### 설치
 
-```ini
-# ~/.npmrc
-@diligentp:registry=https://nexus.diligentp.com/repository/npm-public/
-```
-
-글로벌 설치를 권장한다. 설치하면 어디서든 맨 `boil`로 실행된다.
+[GitHub 릴리즈](https://github.com/DiligentP/Boilerplates/releases)의 바이너리를 설치 스크립트로 받는다. 설치하면 어디서든 맨 `boil`로 실행된다.
 
 ```sh
-pnpm add -g @diligentp/boil@latest   # 또는: npm i -g @diligentp/boil@latest
-boil lint check
+# macOS / Linux (Windows는 Git Bash)
+curl -fsSL https://github.com/DiligentP/Boilerplates/releases/latest/download/install.sh | sh
+
+# Windows (PowerShell)
+irm https://github.com/DiligentP/Boilerplates/releases/latest/download/install.ps1 | iex
 ```
 
-프로젝트별 버전 고정은 지원하지 않으며(`-D`로 설치하면 `node_modules/.bin`에만 들어가 `pnpm boil`로 실행해야 한다),
-업데이트는 같은 명령을 다시 실행한다.
+기본 설치 위치는 `~/.local/bin`(Windows는 `%LOCALAPPDATA%\boil\bin`)이며, `BOIL_INSTALL_DIR`로 바꿀 수 있다.
+`BOIL_VERSION=v0.3.2`처럼 태그를 주면 특정 버전을 설치한다. 업데이트는 같은 명령을 다시 실행한다.
 `boil version --check`로 최신 버전 여부를 확인할 수 있다.
-
-설치는 npm/pnpm만 지원한다(Node.js 필수).
 
 ### boil lint
 
@@ -71,12 +66,11 @@ PATH에 없으면 도구를 실행하지 않고 바로 FAIL하며, 실패 종류
 
 ```sh
 boil --version           # 현재 버전 (릴리즈 바이너리는 태그, 로컬 빌드는 dev)
-boil version --check     # Nexus npm 레지스트리의 latest 태그와 비교해 새 버전 안내 (항상 exit 0)
+boil version --check     # GitHub 최신 릴리즈와 비교해 새 버전 안내 (항상 exit 0)
 ```
 
-다른 명령은 버전을 자동으로 확인하지 않는다(CI/에이전트가 stdout을 파싱하고, 내부망 밖이면 지연될 수 있어서).
-`--check`는 내부망 레지스트리에 닿아야 하며 주소는 `BOIL_REGISTRY` 환경변수로 바꿀 수 있다. 프로젝트에서 `@diligentp/boil`을
-devDependency로 쓴다면 Renovate/Dependabot에 Nexus 레지스트리를 붙이면 새 버전 PR을 자동으로 받을 수 있다.
+다른 명령은 버전을 자동으로 확인하지 않는다(CI/에이전트가 stdout을 파싱하고, 네트워크가 막혀 있으면 지연될 수 있어서).
+`--check`는 GitHub API에 닿아야 하며 주소는 `BOIL_RELEASE_URL` 환경변수로 바꿀 수 있다.
 
 ### 공통 플래그
 
